@@ -18,6 +18,12 @@ env/
 # Benchmark outputs
 results/
 data/
+!web/data/
+!web/data/**
+!web/app/api/results/
+!web/app/api/results/**
+!web/app/platform/results/
+!web/app/platform/results/**
 *.log
 
 # Model artifacts (never commit weights / engines)

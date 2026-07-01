@@ -1,0 +1,517 @@
+{
+  "mode": "public",
+  "generatedAt": "2026-07-01T09:31:19.605Z",
+  "repoRoot": "public-snapshot",
+  "configs": [
+    {
+      "name": "backend_comparison",
+      "file": "backend_comparison.yaml",
+      "path": "benchmarks/configs/backend_comparison.yaml",
+      "raw": "# Standardized cross-backend comparison (Phase 8): SAME model / precision /\n# workload across backends, per the blueprint's Competitive Analysis and\n# Tradeoff Analysis. The `backends:` list fans out into one experiment per\n# backend; `backend_urls` sets each backend's endpoint.\n#\n# Run via the comparison helper (no GPU: add --backend mock):\n#   python -m benchmarks.runner.run_comparison --config benchmarks/configs/backend_comparison.yaml\nname: backend_comparison\nprecision: fp16\nhardware_hint: A100-80GB\nmodel: meta-llama/Meta-Llama-3-8B-Instruct\nprompt_length: 512\noutput_length: 256\nconcurrency: 16\nduration_seconds: 30\nwarmup_requests: 4\nbackends: [vllm, triton_trtllm, lmdeploy, tgi]\nbackend_urls:\n  vllm: http://localhost:8000\n  triton_trtllm: http://localhost:8001\n  lmdeploy: http://localhost:23333\n  tgi: http://localhost:8080\n",
+      "parsed": {
+        "name": "backend_comparison",
+        "precision": "fp16",
+        "hardware_hint": "A100-80GB",
+        "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "prompt_length": 512,
+        "output_length": 256,
+        "concurrency": 16,
+        "duration_seconds": 30,
+        "warmup_requests": 4,
+        "backends": [
+          "vllm",
+          "triton_trtllm",
+          "lmdeploy",
+          "tgi"
+        ],
+        "backend_urls": {
+          "vllm": "http://localhost:8000",
+          "triton_trtllm": "http://localhost:8001",
+          "lmdeploy": "http://localhost:23333",
+          "tgi": "http://localhost:8080"
+        }
+      },
+      "summary": "Backend fan-out comparison",
+      "backends": [
+        "vllm",
+        "triton_trtllm",
+        "lmdeploy",
+        "tgi"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "concurrency_sweep",
+      "file": "concurrency_sweep.yaml",
+      "path": "benchmarks/configs/concurrency_sweep.yaml",
+      "raw": "# Concurrency sweep: how TTFT / TPS / p95 latency scale with in-flight requests.\n# Expands into one experiment per concurrency level via the Cartesian sweep.\nname: concurrency_sweep\nbase:\n  hardware: A100-80GB\n  precision: fp16\n  backend:\n    type: vllm\n    base_url: http://localhost:8000\n    model: meta-llama/Meta-Llama-3-8B-Instruct\n    api_style: openai-chat\n  workload:\n    prompt_tokens: 512\n    output_tokens: 256\n  load:\n    duration_s: 30\n    warmup_requests: 4\nsweep:\n  load.concurrency: [1, 4, 16, 64]\n",
+      "parsed": {
+        "name": "concurrency_sweep",
+        "base": {
+          "hardware": "A100-80GB",
+          "precision": "fp16",
+          "backend": {
+            "type": "vllm",
+            "base_url": "http://localhost:8000",
+            "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+            "api_style": "openai-chat"
+          },
+          "workload": {
+            "prompt_tokens": 512,
+            "output_tokens": 256
+          },
+          "load": {
+            "duration_s": 30,
+            "warmup_requests": 4
+          }
+        },
+        "sweep": {
+          "load.concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        }
+      },
+      "summary": "Cartesian sweep",
+      "backends": [
+        "mock"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "precision_sweep",
+      "file": "multi_precision_sweep.yaml",
+      "path": "benchmarks/configs/multi_precision_sweep.yaml",
+      "raw": "# Precision / quantization sweep (Phase 6) mapping each precision to the backend\n# + model id that actually serves it, per the blueprint's Quantization\n# Recommendations and Experiment Matrix.\n#\n# Uses the `experiments:` list so each variant can point at a different endpoint\n# / model. `defaults` are deep-merged under every experiment.\n#\n# No-GPU smoke (runs all four against the simulator):\n#   python -m benchmarks.runner.client --config benchmarks/configs/multi_precision_sweep.yaml \\\n#       --backend mock --num-requests 8\nname: precision_sweep\ndefaults:\n  hardware_hint: H100-80GB\n  prompt_length: 512\n  output_length: 256\n  concurrency: 16\n  duration_seconds: 30\n  warmup_requests: 4\nexperiments:\n  - name: fp16_vllm\n    precision: fp16\n    backend: vllm\n    base_url: http://localhost:8000\n    model: meta-llama/Meta-Llama-3-8B-Instruct\n  - name: fp8_trtllm\n    precision: fp8\n    backend: triton_trtllm\n    base_url: http://localhost:8001\n    model: ensemble\n  - name: int8_lmdeploy\n    precision: int8\n    backend: lmdeploy\n    base_url: http://localhost:23333\n    model: meta-llama/Meta-Llama-3-8B-Instruct\n  - name: int4_awq_vllm\n    precision: int4\n    backend: vllm\n    base_url: http://localhost:8002\n    model: TheBloke/Meta-Llama-3-8B-Instruct-AWQ\n",
+      "parsed": {
+        "name": "precision_sweep",
+        "defaults": {
+          "hardware_hint": "H100-80GB",
+          "prompt_length": 512,
+          "output_length": 256,
+          "concurrency": 16,
+          "duration_seconds": 30,
+          "warmup_requests": 4
+        },
+        "experiments": [
+          {
+            "name": "fp16_vllm",
+            "precision": "fp16",
+            "backend": "vllm",
+            "base_url": "http://localhost:8000",
+            "model": "meta-llama/Meta-Llama-3-8B-Instruct"
+          },
+          {
+            "name": "fp8_trtllm",
+            "precision": "fp8",
+            "backend": "triton_trtllm",
+            "base_url": "http://localhost:8001",
+            "model": "ensemble"
+          },
+          {
+            "name": "int8_lmdeploy",
+            "precision": "int8",
+            "backend": "lmdeploy",
+            "base_url": "http://localhost:23333",
+            "model": "meta-llama/Meta-Llama-3-8B-Instruct"
+          },
+          {
+            "name": "int4_awq_vllm",
+            "precision": "int4",
+            "backend": "vllm",
+            "base_url": "http://localhost:8002",
+            "model": "TheBloke/Meta-Llama-3-8B-Instruct-AWQ"
+          }
+        ]
+      },
+      "summary": "4 explicit experiments",
+      "backends": [
+        "vllm",
+        "triton_trtllm",
+        "lmdeploy"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "file": "single_gpu_baseline.yaml",
+      "path": "benchmarks/configs/single_gpu_baseline.yaml",
+      "raw": "# Baseline single-GPU experiment (Professional Portfolio tier).\n#\n# Run against a real server by setting backend.type / base_url, or do a no-GPU\n# smoke test with the mock backend:\n#   python -m benchmarks.runner.client --config <this> --backend mock --max-seconds 10\nname: single_gpu_baseline\nhardware: A100-80GB\nprecision: fp16\nbackend:\n  type: vllm\n  base_url: http://localhost:8000\n  model: meta-llama/Meta-Llama-3-8B-Instruct\n  api_style: openai-chat\nworkload:\n  prompt_tokens: 512\n  output_tokens: 256\n  temperature: 0.0\n  top_p: 1.0\nload:\n  concurrency: 16\n  duration_s: 30\n  warmup_requests: 4\n  request_timeout_s: 120\nnotes: \"Baseline: vLLM FP16, 16 concurrent, 512 -> 256 tokens.\"\n",
+      "parsed": {
+        "name": "single_gpu_baseline",
+        "hardware": "A100-80GB",
+        "precision": "fp16",
+        "backend": {
+          "type": "vllm",
+          "base_url": "http://localhost:8000",
+          "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+          "api_style": "openai-chat"
+        },
+        "workload": {
+          "prompt_tokens": 512,
+          "output_tokens": 256,
+          "temperature": 0,
+          "top_p": 1
+        },
+        "load": {
+          "concurrency": 16,
+          "duration_s": 30,
+          "warmup_requests": 4,
+          "request_timeout_s": 120
+        },
+        "notes": "Baseline: vLLM FP16, 16 concurrent, 512 -> 256 tokens."
+      },
+      "summary": "Single experiment",
+      "backends": [
+        "vllm"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "smoke_triton_trtllm",
+      "file": "smoke_triton_trtllm.yaml",
+      "path": "benchmarks/configs/smoke_triton_trtllm.yaml",
+      "raw": "# Smoke test: minimal Triton + TensorRT-LLM FP16 baseline (Phase 3). FLAT schema.\n#\n# 1. Build an FP16 engine into models/triton_model_repo/llama3-8b-trt/1/:\n#      python models/convert/convert_to_trtllm.py --model meta-llama/Meta-Llama-3-8B-Instruct \\\n#          --dtype float16 --run\n# 2. docker compose --profile triton up -d\n# 3. python -m benchmarks.runner.client --config benchmarks/configs/smoke_triton_trtllm.yaml\n#\n# No-GPU smoke of the harness itself: add --backend mock\nname: smoke_triton_trtllm\nbackend: triton_trtllm          # alias -> triton (triton-generate API)\nmodel: ensemble                 # text-in/text-out ensemble model in the Triton repo\nbase_url: http://localhost:8000\nhardware_hint: A100-80GB\nprecision: fp16\nprompt_length: 128\noutput_length: 64\nconcurrency: 4\nnum_requests: 16\nwarmup_requests: 2\nnotes: \"Tiny Triton+TRT-LLM FP16 baseline for wiring validation.\"\n",
+      "parsed": {
+        "name": "smoke_triton_trtllm",
+        "backend": "triton_trtllm",
+        "model": "ensemble",
+        "base_url": "http://localhost:8000",
+        "hardware_hint": "A100-80GB",
+        "precision": "fp16",
+        "prompt_length": 128,
+        "output_length": 64,
+        "concurrency": 4,
+        "num_requests": 16,
+        "warmup_requests": 2,
+        "notes": "Tiny Triton+TRT-LLM FP16 baseline for wiring validation."
+      },
+      "summary": "Single experiment",
+      "backends": [
+        "triton_trtllm"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "smoke_vllm",
+      "file": "smoke_vllm.yaml",
+      "path": "benchmarks/configs/smoke_vllm.yaml",
+      "raw": "# Smoke test: minimal vLLM baseline (Phase 2). Uses the FLAT schema.\n#\n# No-GPU smoke (mock backend):\n#   python -m benchmarks.runner.client --config benchmarks/configs/smoke_vllm.yaml --backend mock\n# Real vLLM (after `docker compose --profile vllm up -d`):\n#   python -m benchmarks.runner.client --config benchmarks/configs/smoke_vllm.yaml\nname: smoke_vllm\nbackend: vllm\nmodel: meta-llama/Meta-Llama-3-8B-Instruct\nbase_url: http://localhost:8000\nhardware_hint: A100-80GB\nprecision: fp16\nprompt_length: 128\noutput_length: 64\nconcurrency: 4\nnum_requests: 16\nwarmup_requests: 2\nnotes: \"Tiny vLLM baseline for wiring validation, not for publishable numbers.\"\n",
+      "parsed": {
+        "name": "smoke_vllm",
+        "backend": "vllm",
+        "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "base_url": "http://localhost:8000",
+        "hardware_hint": "A100-80GB",
+        "precision": "fp16",
+        "prompt_length": 128,
+        "output_length": 64,
+        "concurrency": 4,
+        "num_requests": 16,
+        "warmup_requests": 2,
+        "notes": "Tiny vLLM baseline for wiring validation, not for publishable numbers."
+      },
+      "summary": "Single experiment",
+      "backends": [
+        "vllm"
+      ],
+      "status": "implemented"
+    }
+  ],
+  "summaries": [
+    {
+      "meta": {
+        "name": "single_gpu_baseline",
+        "backend": "mock",
+        "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "precision": "fp16",
+        "hardware": "A100-80GB",
+        "concurrency": 16,
+        "prompt_tokens": 512,
+        "output_tokens": 256
+      },
+      "generated_at": "2026-07-01T00:40:45.467571+00:00",
+      "wall_time_s": 4.010630500008119,
+      "counts": {
+        "total": 1,
+        "success": 1,
+        "errors": 0,
+        "error_rate": 0
+      },
+      "latency_s": {
+        "count": 1,
+        "mean": 4.0100763000082225,
+        "min": 4.0100763000082225,
+        "max": 4.0100763000082225,
+        "p50": 4.0100763000082225,
+        "p95": 4.0100763000082225,
+        "p99": 4.0100763000082225
+      },
+      "ttft_s": {
+        "count": 1,
+        "mean": 0.04530019999947399,
+        "min": 0.04530019999947399,
+        "max": 0.04530019999947399,
+        "p50": 0.04530019999947399,
+        "p95": 0.04530019999947399,
+        "p99": 0.04530019999947399
+      },
+      "itl_ms": {
+        "count": 1,
+        "mean": 15.548141568661759,
+        "min": 15.548141568661759,
+        "max": 15.548141568661759,
+        "p50": 15.548141568661759,
+        "p95": 15.548141568661759,
+        "p99": 15.548141568661759
+      },
+      "throughput": {
+        "output_tps": 63.83036283184944,
+        "total_tps": 191.49108849554833,
+        "rps": 0.24933735481191188
+      },
+      "tokens": {
+        "total_output": 256,
+        "total_prompt": 512,
+        "mean_output_per_request": 256
+      },
+      "gpu": {
+        "available": false,
+        "reason": "nvidia-smi not found"
+      },
+      "path": "results/single_gpu_baseline/summary.json"
+    }
+  ],
+  "pricing": [
+    {
+      "gpu_type": "A100_80GB",
+      "provider": "runpod",
+      "on_demand_price_per_hour": 1.19,
+      "notes": "Secure Cloud on-demand"
+    },
+    {
+      "gpu_type": "A100_80GB",
+      "provider": "lambda",
+      "on_demand_price_per_hour": 1.29,
+      "notes": "On-demand"
+    },
+    {
+      "gpu_type": "A100_80GB",
+      "provider": "vast",
+      "on_demand_price_per_hour": 0.8,
+      "notes": "Marketplace; varies by host"
+    },
+    {
+      "gpu_type": "A100_80GB",
+      "provider": "aws",
+      "on_demand_price_per_hour": 3.67,
+      "notes": "p4d per-GPU approx (on-demand)"
+    },
+    {
+      "gpu_type": "H100_80GB",
+      "provider": "spheron",
+      "on_demand_price_per_hour": 1.03,
+      "notes": "Marketplace low-end"
+    },
+    {
+      "gpu_type": "H100_80GB",
+      "provider": "runpod",
+      "on_demand_price_per_hour": 2.49,
+      "notes": "Secure Cloud on-demand"
+    },
+    {
+      "gpu_type": "H100_80GB",
+      "provider": "lambda",
+      "on_demand_price_per_hour": 2.99,
+      "notes": "On-demand"
+    },
+    {
+      "gpu_type": "H100_80GB",
+      "provider": "vast",
+      "on_demand_price_per_hour": 1.87,
+      "notes": "Marketplace; varies by host"
+    },
+    {
+      "gpu_type": "H100_80GB",
+      "provider": "aws",
+      "on_demand_price_per_hour": 6.88,
+      "notes": "p5 per-GPU approx (on-demand)"
+    },
+    {
+      "gpu_type": "H100_80GB",
+      "provider": "azure",
+      "on_demand_price_per_hour": 12.29,
+      "notes": "ND H100 v5 per-GPU approx"
+    },
+    {
+      "gpu_type": "L40S_48GB",
+      "provider": "runpod",
+      "on_demand_price_per_hour": 0.99,
+      "notes": "Secure Cloud on-demand"
+    },
+    {
+      "gpu_type": "L40S_48GB",
+      "provider": "vast",
+      "on_demand_price_per_hour": 0.79,
+      "notes": "Marketplace; varies by host"
+    },
+    {
+      "gpu_type": "L40S_48GB",
+      "provider": "lambda",
+      "on_demand_price_per_hour": 1.1,
+      "notes": "On-demand"
+    }
+  ],
+  "serverlessPricing": [
+    {
+      "model": "llama-3-8b",
+      "together_input": 0.18,
+      "together_output": 0.18
+    }
+  ],
+  "comparisonRows": [],
+  "summaryLedger": [
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "16",
+      "errors": "0",
+      "wall_time_s": "4.0409",
+      "output_tps": "1013.6431",
+      "rps": "3.9595",
+      "ttft_p50_s": "0.0461",
+      "ttft_p95_s": "0.0463",
+      "latency_p50_s": "4.0403",
+      "latency_p95_s": "4.0405",
+      "latency_p99_s": "4.0406",
+      "itl_p50_ms": "15.6639"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "16",
+      "errors": "0",
+      "wall_time_s": "4.1392",
+      "output_tps": "989.5663",
+      "rps": "3.8655",
+      "ttft_p50_s": "0.0461",
+      "ttft_p95_s": "0.0463",
+      "latency_p50_s": "4.1386",
+      "latency_p95_s": "4.1388",
+      "latency_p99_s": "4.1388",
+      "itl_p50_ms": "16.0487"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "16",
+      "errors": "0",
+      "wall_time_s": "4.0444",
+      "output_tps": "1012.7501",
+      "rps": "3.9561",
+      "ttft_p50_s": "0.0468",
+      "ttft_p95_s": "0.047",
+      "latency_p50_s": "4.044",
+      "latency_p95_s": "4.0441",
+      "latency_p99_s": "4.0442",
+      "itl_p50_ms": "15.6753"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "2",
+      "errors": "0",
+      "wall_time_s": "5.9294",
+      "output_tps": "86.3495",
+      "rps": "0.3373",
+      "ttft_p50_s": "0.0733",
+      "ttft_p95_s": "0.0747",
+      "latency_p50_s": "5.9271",
+      "latency_p95_s": "5.9285",
+      "latency_p99_s": "5.9287",
+      "itl_p50_ms": "22.9562"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "1",
+      "errors": "0",
+      "wall_time_s": "8.0825",
+      "output_tps": "31.6732",
+      "rps": "0.1237",
+      "ttft_p50_s": "0.0473",
+      "ttft_p95_s": "0.0473",
+      "latency_p50_s": "8.0822",
+      "latency_p95_s": "8.0822",
+      "latency_p99_s": "8.0822",
+      "itl_p50_ms": "31.5096"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "2",
+      "errors": "0",
+      "wall_time_s": "4.431",
+      "output_tps": "115.5499",
+      "rps": "0.4514",
+      "ttft_p50_s": "0.0454",
+      "ttft_p95_s": "0.0454",
+      "latency_p50_s": "4.4306",
+      "latency_p95_s": "4.4307",
+      "latency_p99_s": "4.4307",
+      "itl_p50_ms": "17.197"
+    },
+    {
+      "name": "single_gpu_baseline",
+      "backend": "mock",
+      "precision": "fp16",
+      "hardware": "A100-80GB",
+      "concurrency": "16",
+      "success": "1",
+      "errors": "0",
+      "wall_time_s": "4.0106",
+      "output_tps": "63.8304",
+      "rps": "0.2493",
+      "ttft_p50_s": "0.0453",
+      "ttft_p95_s": "0.0453",
+      "latency_p50_s": "4.0101",
+      "latency_p95_s": "4.0101",
+      "latency_p99_s": "4.0101",
+      "itl_p50_ms": "15.5481"
+    }
+  ],
+  "requestTimelines": {
+    "single_gpu_baseline": [
+      {
+        "index": 0,
+        "start_s": 187011.516339,
+        "end_s": 187015.5264153,
+        "prompt_tokens": 512,
+        "output_tokens": 256,
+        "ttft_s": 0.04530019999947399,
+        "success": true,
+        "error": null
+      }
+    ]
+  }
+}
