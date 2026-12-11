@@ -1,0 +1,33 @@
+# HELP llm_bench_output_tps Output tokens per second
+# TYPE llm_bench_output_tps gauge
+llm_bench_output_tps{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 63.83036283184944
+# HELP llm_bench_requests_per_second Completed requests per second
+# TYPE llm_bench_requests_per_second gauge
+llm_bench_requests_per_second{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 0.24933735481191188
+# HELP llm_bench_latency_seconds_p50 p50 end-to-end latency
+# TYPE llm_bench_latency_seconds_p50 gauge
+llm_bench_latency_seconds_p50{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 4.0100763000082225
+# HELP llm_bench_latency_seconds_p95 p95 end-to-end latency
+# TYPE llm_bench_latency_seconds_p95 gauge
+llm_bench_latency_seconds_p95{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 4.0100763000082225
+# HELP llm_bench_latency_seconds_p99 p99 end-to-end latency
+# TYPE llm_bench_latency_seconds_p99 gauge
+llm_bench_latency_seconds_p99{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 4.0100763000082225
+# HELP llm_bench_ttft_seconds_p50 p50 time to first token
+# TYPE llm_bench_ttft_seconds_p50 gauge
+llm_bench_ttft_seconds_p50{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 0.04530019999947399
+# HELP llm_bench_ttft_seconds_p95 p95 time to first token
+# TYPE llm_bench_ttft_seconds_p95 gauge
+llm_bench_ttft_seconds_p95{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 0.04530019999947399
+# HELP llm_bench_itl_milliseconds_p50 p50 inter-token latency (ms)
+# TYPE llm_bench_itl_milliseconds_p50 gauge
+llm_bench_itl_milliseconds_p50{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 15.548141568661759
+# HELP llm_bench_requests_total Successful requests
+# TYPE llm_bench_requests_total counter
+llm_bench_requests_total{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 1
+# HELP llm_bench_errors_total Failed requests
+# TYPE llm_bench_errors_total counter
+llm_bench_errors_total{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 0
+# HELP llm_bench_output_tokens_total Total output tokens
+# TYPE llm_bench_output_tokens_total counter
+llm_bench_output_tokens_total{name="single_gpu_baseline",backend="mock",precision="fp16",hardware="A100-80GB",model="meta-llama/Meta-Llama-3-8B-Instruct"} 256

@@ -1,0 +1,89 @@
+{
+  "gpu_type": "A100_80GB",
+  "results": [
+    {
+      "inputs": {
+        "price_per_gpu_hr": 0.8,
+        "num_gpus": 1,
+        "wall_time_s": 4.044433099999878,
+        "gpu_hours": 0.0011234536388888552
+      },
+      "tokens": {
+        "output": 4096,
+        "prompt": 8192,
+        "total": 12288
+      },
+      "spend_usd": 0.0008987629111110841,
+      "cost_per_million_output_tokens": 0.21942453884547952,
+      "cost_per_million_total_tokens": 0.07314151294849318,
+      "cost_per_request": 5.617268194444276e-05,
+      "cost_per_1k_requests": 0.05617268194444276,
+      "gpu_type": "A100_80GB",
+      "provider": "vast",
+      "notes": "Marketplace; varies by host"
+    },
+    {
+      "inputs": {
+        "price_per_gpu_hr": 1.19,
+        "num_gpus": 1,
+        "wall_time_s": 4.044433099999878,
+        "gpu_hours": 0.0011234536388888552
+      },
+      "tokens": {
+        "output": 4096,
+        "prompt": 8192,
+        "total": 12288
+      },
+      "spend_usd": 0.0013369098302777377,
+      "cost_per_million_output_tokens": 0.3263940015326508,
+      "cost_per_million_total_tokens": 0.1087980005108836,
+      "cost_per_request": 8.35568643923586e-05,
+      "cost_per_1k_requests": 0.0835568643923586,
+      "gpu_type": "A100_80GB",
+      "provider": "runpod",
+      "notes": "Secure Cloud on-demand"
+    },
+    {
+      "inputs": {
+        "price_per_gpu_hr": 1.29,
+        "num_gpus": 1,
+        "wall_time_s": 4.044433099999878,
+        "gpu_hours": 0.0011234536388888552
+      },
+      "tokens": {
+        "output": 4096,
+        "prompt": 8192,
+        "total": 12288
+      },
+      "spend_usd": 0.0014492551941666233,
+      "cost_per_million_output_tokens": 0.3538220688883358,
+      "cost_per_million_total_tokens": 0.11794068962944526,
+      "cost_per_request": 9.057844963541396e-05,
+      "cost_per_1k_requests": 0.09057844963541396,
+      "gpu_type": "A100_80GB",
+      "provider": "lambda",
+      "notes": "On-demand"
+    },
+    {
+      "inputs": {
+        "price_per_gpu_hr": 3.67,
+        "num_gpus": 1,
+        "wall_time_s": 4.044433099999878,
+        "gpu_hours": 0.0011234536388888552
+      },
+      "tokens": {
+        "output": 4096,
+        "prompt": 8192,
+        "total": 12288
+      },
+      "spend_usd": 0.004123074854722099,
+      "cost_per_million_output_tokens": 1.0066100719536373,
+      "cost_per_million_total_tokens": 0.33553669065121244,
+      "cost_per_request": 0.00025769217842013117,
+      "cost_per_1k_requests": 0.25769217842013115,
+      "gpu_type": "A100_80GB",
+      "provider": "aws",
+      "notes": "p4d per-GPU approx (on-demand)"
+    }
+  ]
+}

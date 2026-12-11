@@ -1,0 +1,8 @@
+name,backend,precision,hardware,concurrency,success,errors,wall_time_s,output_tps,rps,ttft_p50_s,ttft_p95_s,latency_p50_s,latency_p95_s,latency_p99_s,itl_p50_ms
+single_gpu_baseline,mock,fp16,A100-80GB,16,16,0,4.0409,1013.6431,3.9595,0.0461,0.0463,4.0403,4.0405,4.0406,15.6639
+single_gpu_baseline,mock,fp16,A100-80GB,16,16,0,4.1392,989.5663,3.8655,0.0461,0.0463,4.1386,4.1388,4.1388,16.0487
+single_gpu_baseline,mock,fp16,A100-80GB,16,16,0,4.0444,1012.7501,3.9561,0.0468,0.047,4.044,4.0441,4.0442,15.6753
+single_gpu_baseline,mock,fp16,A100-80GB,16,2,0,5.9294,86.3495,0.3373,0.0733,0.0747,5.9271,5.9285,5.9287,22.9562
+single_gpu_baseline,mock,fp16,A100-80GB,16,1,0,8.0825,31.6732,0.1237,0.0473,0.0473,8.0822,8.0822,8.0822,31.5096
+single_gpu_baseline,mock,fp16,A100-80GB,16,2,0,4.431,115.5499,0.4514,0.0454,0.0454,4.4306,4.4307,4.4307,17.197
+single_gpu_baseline,mock,fp16,A100-80GB,16,1,0,4.0106,63.8304,0.2493,0.0453,0.0453,4.0101,4.0101,4.0101,15.5481

@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "name": "single_gpu_baseline",
+    "backend": "mock",
+    "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "precision": "fp16",
+    "hardware": "A100-80GB",
+    "concurrency": 16,
+    "prompt_tokens": 512,
+    "output_tokens": 256
+  },
+  "generated_at": "2026-07-01T00:40:45.467571+00:00",
+  "wall_time_s": 4.010630500008119,
+  "counts": {
+    "total": 1,
+    "success": 1,
+    "errors": 0,
+    "error_rate": 0.0
+  },
+  "latency_s": {
+    "count": 1,
+    "mean": 4.0100763000082225,
+    "min": 4.0100763000082225,
+    "max": 4.0100763000082225,
+    "p50": 4.0100763000082225,
+    "p95": 4.0100763000082225,
+    "p99": 4.0100763000082225
+  },
+  "ttft_s": {
+    "count": 1,
+    "mean": 0.04530019999947399,
+    "min": 0.04530019999947399,
+    "max": 0.04530019999947399,
+    "p50": 0.04530019999947399,
+    "p95": 0.04530019999947399,
+    "p99": 0.04530019999947399
+  },
+  "itl_ms": {
+    "count": 1,
+    "mean": 15.548141568661759,
+    "min": 15.548141568661759,
+    "max": 15.548141568661759,
+    "p50": 15.548141568661759,
+    "p95": 15.548141568661759,
+    "p99": 15.548141568661759
+  },
+  "throughput": {
+    "output_tps": 63.83036283184944,
+    "total_tps": 191.49108849554833,
+    "rps": 0.24933735481191188
+  },
+  "tokens": {
+    "total_output": 256,
+    "total_prompt": 512,
+    "mean_output_per_request": 256.0
+  },
+  "gpu": {
+    "available": false,
+    "reason": "nvidia-smi not found"
+  }
+}
